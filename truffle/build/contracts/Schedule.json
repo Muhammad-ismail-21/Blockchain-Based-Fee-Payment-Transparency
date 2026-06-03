@@ -1377,7 +1377,7 @@
   "sourceMap": "113:569:4:-:0;;;;;;;;;;;;;;;;;;;",
   "deployedSourceMap": "113:569:4:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;144:535;;;;;;;;;;;;;:::i;:::-;;:::i;:::-;;;;;;;:::i;:::-;;;;;;;;;245:7;265:23;299:22;265:57;;406:21;430:6;406:30;;462:2;453:6;:11;449:70;;;506:1;497:6;:10;;;;:::i;:::-;481:26;;449:70;588:15;:25;;;614:13;588:40;;;;;;;;;;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;658:13;651:20;;;;144:535;;;;:::o;7:139:5:-;53:5;91:6;78:20;69:29;;107:33;134:5;107:33;:::i;:::-;7:139;;;;:::o;152:::-;198:5;236:6;223:20;214:29;;252:33;279:5;252:33;:::i;:::-;152:139;;;;:::o;297:474::-;365:6;373;422:2;410:9;401:7;397:23;393:32;390:119;;;428:79;;:::i;:::-;390:119;548:1;573:53;618:7;609:6;598:9;594:22;573:53;:::i;:::-;563:63;;519:117;675:2;701:53;746:7;737:6;726:9;722:22;701:53;:::i;:::-;691:63;;646:118;297:474;;;;;:::o;777:118::-;864:24;882:5;864:24;:::i;:::-;859:3;852:37;777:118;;:::o;901:222::-;994:4;1032:2;1021:9;1017:18;1009:26;;1045:71;1113:1;1102:9;1098:17;1089:6;1045:71;:::i;:::-;901:222;;;;:::o;1210:191::-;1250:4;1270:20;1288:1;1270:20;:::i;:::-;1265:25;;1304:20;1322:1;1304:20;:::i;:::-;1299:25;;1343:1;1340;1337:8;1334:34;;;1348:18;;:::i;:::-;1334:34;1393:1;1390;1386:9;1378:17;;1210:191;;;;:::o;1407:96::-;1444:7;1473:24;1491:5;1473:24;:::i;:::-;1462:35;;1407:96;;;:::o;1509:126::-;1546:7;1586:42;1579:5;1575:54;1564:65;;1509:126;;;:::o;1641:77::-;1678:7;1707:5;1696:16;;1641:77;;;:::o;1724:180::-;1772:77;1769:1;1762:88;1869:4;1866:1;1859:15;1893:4;1890:1;1883:15;2033:117;2142:1;2139;2132:12;2156:122;2229:24;2247:5;2229:24;:::i;:::-;2222:5;2219:35;2209:63;;2268:1;2265;2258:12;2209:63;2156:122;:::o;2284:::-;2357:24;2375:5;2357:24;:::i;:::-;2350:5;2347:35;2337:63;;2396:1;2393;2386:12;2337:63;2284:122;:::o",
   "source": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n// Import the interfaces\r\nimport \"./payment.sol\";\r\n\r\n\r\ncontract Schedule {\r\n    \r\n    function setContractsAndApplyDiscount(address paymentContractAddress,uint256 amount) public returns (uint256) {\r\n        Payment paymentContract = Payment(paymentContractAddress);\r\n      \r\n\r\n        // Apply discount if the amount exceeds the threshold\r\n        uint256 updatedAmount = amount;\r\n\r\n        if (amount > 15) {\r\n            updatedAmount = amount - 2;\r\n        }\r\n\r\n        // Update linked contracts with the new amount\r\n         paymentContract.updateFee(updatedAmount);\r\n        \r\n\r\n        return updatedAmount;\r\n    }\r\n}\r\n",
-  "sourcePath": "E:\\BlockC Project\\truffle\\contracts\\schedule.sol",
+  "sourcePath": "D:\\Blockchain Project\\Blockchain-Based-Fee-Payment-Transparency\\truffle\\contracts\\schedule.sol",
   "ast": {
     "absolutePath": "project:/contracts/schedule.sol",
     "exportedSymbols": {
@@ -1925,12 +1925,12 @@
     "5777": {
       "events": {},
       "links": {},
-      "address": "0xbF0C58F9f6a969d66DDd6A66fdD5FA6b04C849b5",
-      "transactionHash": "0xde7fff9203f9874dbff737a19118191f806c6f3f3f9f003521062f7904ffa907"
+      "address": "0x9c32e2ef1d1705be249966Eb47ed966fAda13B2b",
+      "transactionHash": "0x99f1004c5f985f9bc7d474d576fb6481f717422057430e3ce5b8fa2017fd0ced"
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2025-01-02T06:08:40.859Z",
+  "updatedAt": "2026-05-25T20:46:11.155Z",
   "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",

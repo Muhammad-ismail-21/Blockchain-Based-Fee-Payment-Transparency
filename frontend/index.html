@@ -1,236 +1,501 @@
+<!-- # Redesigned `index.html` -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fee Payment Portal - Login</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #1a1a1a;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-image: url('background.jpg');
-            background-size: cover;
-            background-position: center;
-            overflow-y: scroll;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Fee Transparency Portal</title>
 
-        /* Logo */
-        .logo {
-            position: absolute;
-            top: 15px;
-            width: 120px;
-            height: auto;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-        /* Institution Name and Tagline */
-        .institution-name {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: #fcfcfc;
-            text-shadow: 0 0 7px #810276;
-            margin-top: 70px;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
 
-        .tagline {
-            font-size: 1.1rem;
-            color: #fff;
-            margin-top: 5px;
-            text-shadow: 0 0 5px #fff, 0 0 1px #fff;
-        }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(0,255,170,0.15), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(0,140,255,0.15), transparent 25%),
+        #0b0f19;
+      color: white;
+      overflow-x: hidden;
+    }
 
-        /* Title Styles */
-        h1 {
-            font-size: 2rem;
-            text-align: center;
-            color: #1e90ff;
-            margin-top: 20px;
-            text-shadow: 0 0 2px #1e90ff, 0 0 2px #1e90ff;
-            text-decoration: underline;
-            background-color: rgba(0, 0, 0, 0.6);
-            padding: 10px;
-            border-radius: 8px;
-        }
+    .navbar {
+      width: 100%;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      background: rgba(8,12,20,0.8);
+      z-index: 999;
+    }
 
-        /* Glowing Text with Static Effect */
-        .glowing-text {
-            text-shadow: 0 0 2px #1e90ff, 0 0 10px #1e90ff;
-        }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
 
-        .student-heading {
-            color: #32cd32;
-            text-shadow: 0 0 2px #32cd32, 0 0 10px #32cd32;
-            padding: 8px;
-            border-radius: 5px;
-        }
+    .logo-area img {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
 
-        .admin-heading {
-            color: #ff6347;
-            text-shadow: 0 0 2px #ff6347, 0 0 10px #ff6347;
-            padding: 8px;
-            border-radius: 5px;
-        }
+    .brand h1 {
+      font-size: 1.4rem;
+      color: #00ffb3;
+    }
 
-        /* Centered Login Container */
-        .login-container-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            width: 80%; /* Space from side walls */
-            max-width: 1000px;
-            margin-top: 40px;
-        }
+    .brand p {
+      color: #b8bfd0;
+      font-size: 0.9rem;
+    }
 
-        .login-container {
-            background-color: rgba(255, 251, 251, 0.7); /* Darker background for contrast */
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
-            width: 100%;
-            max-width: 450px;
-            background-color: rgba(0, 0, 0, 0.8);
-        }
+    .hero {
+      width: 100%;
+      padding: 80px 8% 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
-        /* Form Layout */
-        form {
-            display: flex;
-            flex-direction: column;
-        }
+    .hero-badge {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #00ffb3;
+      margin-bottom: 24px;
+    }
 
-        input {
-            margin: 10px 0;
-            padding: 10px;
-            border: 2px solid #333;
-            border-radius: 5px;
-            background-color: #222;
-            color: white;
-            font-size: 1rem;
-        }
+    .hero h2 {
+      font-size: 4rem;
+      max-width: 900px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
 
-        input:focus {
-            outline: none;
-            border: 2px solid #1e90ff;
-        }
+    .hero h2 span {
+      color: #00bfff;
+    }
 
-        button {
-            padding: 12px;
-            background-color: #1e90ff;
-            color: white;
-            font-size: 1rem;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
+    .hero p {
+      max-width: 700px;
+      color: #b8bfd0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 50px;
+    }
 
-        button:hover {
-            background-color: #4682b4;
-        }
+    .portal-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      padding: 0 8% 80px;
+    }
 
-    </style>
+    .card {
+      background: rgba(16, 22, 36, 0.95);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(0,255,179,0.08);
+      border-radius: 50%;
+      top: -60px;
+      right: -60px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,255,179,0.2);
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .student-card h3 {
+      color: #00ffb3;
+    }
+
+    .admin-card h3 {
+      color: #ff7b7b;
+    }
+
+    .card p {
+      color: #b8bfd0;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #dce3f0;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #00bfff;
+      box-shadow: 0 0 0 4px rgba(0,191,255,0.15);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-student {
+      background: linear-gradient(135deg, #00ffb3, #0099ff);
+    }
+
+    .btn-admin {
+      background: linear-gradient(135deg, #ff5e62, #ff9966);
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: scale(1.01);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0;
+      color: #7d8698;
+      font-size: 0.9rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #7d8698;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @media(max-width: 768px) {
+      .hero h2 {
+        font-size: 2.6rem;
+      }
+
+      .navbar {
+        padding: 18px 5%;
+      }
+
+      .portal-grid {
+        padding: 0 5% 60px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <img src="logo.png" alt="Institution Logo" class="logo">
-    <div class="institution-name">The Nexus Academy of Celestial Wisdom</div>
-    <div class="tagline">"Ignite Your Future with Brilliance"</div>
-    <h1 class="glowing-text">Fee Payment Portal</h1>
 
-    <div class="login-container-wrapper">
-        <!-- Student Login Section -->
-        <div class="login-container">
-            <h2 class="glowing-text student-heading">Login as Student</h2>
-            <form id="studentForm">
-                <input type="text" id="studentId" placeholder="Enter Student ID" required>
-                <input type="date" id="birthdate" placeholder="Enter Birthdate" required>
-                <button type="submit">Login</button>
-            </form>
-        </div>
+  <nav class="navbar">
+    <div class="logo-area">
+      <img src="logo.png" alt="logo">
+      <div class="brand">
+        <h1>Nexus Academy</h1>
+        <p>Blockchain Fee Transparency System</p>
+      </div>
+    </div>
+  </nav>
 
-        <!-- Admin Login Section -->
-        <div class="login-container">
-            <h2 class="glowing-text admin-heading">Login as Admin</h2>
-            <form id="adminForm">
-                <input type="text" id="adminUsername" placeholder="Admin Username" required>
-                <input type="password" id="adminPassword" placeholder="Admin Password" required>
-                <button type="submit">Login</button>
-            </form>
-        </div>
+  <section class="hero">
+    <div class="hero-badge">
+      Secure • Transparent • Decentralized
     </div>
 
-    <script>
-   document.getElementById('studentForm').addEventListener('submit', function(event) {
-    event.preventDefault();
-    const studentId = document.getElementById('studentId').value;
-    const birthdate = document.getElementById('birthdate').value;
+    <h2>
+      Blockchain Powered <span>Fee Management</span>
+    </h2>
 
-    // Simulate student login logic
-    console.log(`Logging in as Student: ${studentId}, Birthdate: ${birthdate}`);
+    <p>
+      A decentralized academic payment ecosystem integrating Ethereum smart contracts,
+      MetaMask authentication, MongoDB records, and transparent fee auditing.
+    </p>
+  </section>
 
-    // Send login request to the backend
-    fetch('/student-login', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ username: studentId, password: birthdate }), // Ensure proper data is sent
-    })
-    .then(response => response.json()) // Parse the JSON response
-    .then(data => {
-        // Check if login was successful (status code 200)
-        if (data.message === 'Student login successful') {
-            console.log('Login successful:', data);
-            // Redirect to the student portal
-            window.location.href = '/student.html'; // Redirect to the student portal page
-        } else {
-            console.log('Login failed:', data.message);
-            // Optionally, display an error message to the user
-            alert('Invalid credentials or error logging in!');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('An error occurred while logging in!');
-    });
-       });
+  <section class="portal-grid">
 
-        document.getElementById('adminForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const adminUsername = document.getElementById('adminUsername').value;
-            const adminPassword = document.getElementById('adminPassword').value;
+    <!-- STUDENT SECTION -->
+    <div class="card student-card">
+      <h3>Student Portal</h3>
+      <p>
+        Register students, login securely, connect MetaMask wallet,
+        pay fees, track transactions, and request refunds.
+      </p>
 
-            // Simulate admin login logic
-            console.log(`Logging in as Admin: ${adminUsername}`);
+      <!-- STUDENT REGISTER -->
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" id="registerStudentId" class="form-control" placeholder="Enter Student ID" required>
+        </div>
 
-            // Send login request to the backend
-            fetch('/admin-login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ adminUsername, adminPassword }),
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.message==="Student login successful") {
-                    // Redirect to admin dashboard if login is successful
-                    window.location.href = '/admin-dashboard';
-                } else {
-                    alert('Invalid credentials or user not found!');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('An error occurred. Please try again later.');
-            });
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="registerDOB" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-student">
+          Register Student
+        </button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <!-- STUDENT LOGIN -->
+      <form id="studentLoginForm">
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" id="studentId" class="form-control" placeholder="Enter Student ID" required>
+        </div>
+
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="studentDOB" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-student">
+          Login as Student
+        </button>
+      </form>
+    </div>
+
+
+    <!-- ADMIN SECTION -->
+    <div class="card admin-card">
+      <h3>Admin Portal</h3>
+      <p>
+        Manage fee schedules, verify blockchain transactions,
+        approve refund requests, and audit payment transparency.
+      </p>
+
+      <form id="adminForm">
+        <div class="form-group">
+          <label>Admin Username</label>
+          <input type="text" id="adminUsername" class="form-control" placeholder="Enter Admin Username" required>
+        </div>
+
+        <div class="form-group">
+          <label>Admin Password</label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="Enter Admin Password" required>
+        </div>
+
+        <button type="submit" class="btn btn-admin">
+          Login as Admin
+        </button>
+      </form>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    Powered by Ethereum • Ganache • MetaMask • MongoDB • Express.js
+  </footer>
+
+
+  <script>
+
+    // ---------------- STUDENT REGISTER ----------------
+    document.getElementById('registerForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('registerStudentId').value;
+      const password = document.getElementById('registerDOB').value;
+
+      try {
+        const response = await fetch('/register-student', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, password })
         });
-    </script>
+
+        const data = await response.json();
+
+        if(response.ok) {
+          alert('Student Registered Successfully 🚀');
+        } else {
+          alert(data.message || 'Registration failed');
+        }
+
+      } catch(error) {
+        console.error(error);
+        alert('Error registering student');
+      }
+    });
+
+
+    // ---------------- STUDENT LOGIN ----------------
+    document.getElementById('studentLoginForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('studentId').value;
+      const password = document.getElementById('studentDOB').value;
+
+      try {
+        const response = await fetch('/student-login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if(data.message === 'Student login successful') {
+          localStorage.setItem(
+              'studentId',
+              username
+          );
+          window.location.href = '/student.html';
+        } else {
+          alert('Invalid student credentials');
+        }
+
+      } catch(error) {
+        console.error(error);
+        alert('Student login failed');
+      }
+    });
+
+
+    // ---------------- ADMIN LOGIN ----------------
+    document.getElementById('adminForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('adminUsername').value;
+      const password = document.getElementById('adminPassword').value;
+
+      try {
+        const response = await fetch('/admin-login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if(data.message === 'Admin login successful') {
+          window.location.href = '/admin';
+        } else {
+          alert('Invalid admin credentials');
+        }
+
+      } catch(error) {
+        console.error(error);
+        alert('Admin login failed');
+      }
+    });
+
+  </script>
+
 </body>
 </html>
+```
+<!-- 
+---
+
+# IMPORTANT SERVER.JS ADDITION
+
+Since this new page includes student registration, add this route inside `server.js`:
+
+```javascript
+app.post('/register-student', async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+        const existingStudent = await Student.findOne({ username });
+
+        if(existingStudent) {
+            return res.status(400).json({
+                message: 'Student already exists'
+            });
+        }
+
+        const newStudent = new Student({
+            username,
+            password
+        });
+
+        await newStudent.save();
+
+        res.status(201).json({
+            message: 'Student registered successfully'
+        });
+
+    } catch(error) {
+        console.error(error);
+        res.status(500).json({
+            message: 'Registration failed'
+        });
+    }
+});
+``` -->
